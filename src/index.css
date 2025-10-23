@@ -296,6 +296,11 @@ All colors MUST be HSL.
     @apply m-4 sm:m-6;
   }
 
+  /* Padding para navegación móvil */
+  .mobile-nav-padding {
+    @apply pb-20 md:pb-0;
+  }
+
   /* Decorative blobs used in Hero and other sections */
   .bg-blob {
     position: absolute;

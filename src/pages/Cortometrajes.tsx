@@ -172,7 +172,7 @@ const Cortometrajes = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-hero">
+    <div className="min-h-screen bg-gradient-hero mobile-nav-padding">
       <Navbar />
       <div className="container mx-auto px-4 py-8">
         {/* Cinematic Header */}

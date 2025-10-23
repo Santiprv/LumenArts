@@ -83,7 +83,7 @@ const Index = React.memo(() => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background mobile-nav-padding">
       <Navbar />
       <div className="container mx-auto px-4 pt-8">
         <AutoSlider slides={FEATURED_FILMS.slice(0,4)} />

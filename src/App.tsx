@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { Loader2 } from "@/lib/icon-imports";
 import Footer from "@/components/Footer";
+import TabNavigation from "@/components/TabNavigation";
 
 // Lazy loading para mejorar el rendimiento inicial
 const Index = lazy(() => import("./pages/Index"));
@@ -72,6 +73,7 @@ const AppRouter = () => {
             )}
           </Routes>
         </Suspense>
+        {user && <TabNavigation />}
         <Footer />
       </div>
     </BrowserRouter>
