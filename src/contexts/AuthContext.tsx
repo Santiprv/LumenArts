@@ -33,21 +33,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const createProfile = useCallback(async (userId: string) => {
+  const createProfile = useCallback(async (userId: string, userEmail: string, userMetadata: any) => {
     try {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) {
-        setLoading(false);
-        return;
-      }
-
       const { data, error } = await supabase
         .from('profiles')
         .insert({
           id: userId,
-          email: user.email!,
-          full_name: user.user_metadata?.full_name || null,
-          avatar_url: user.user_metadata?.avatar_url || null,
+          email: userEmail,
+          full_name: userMetadata?.full_name || null,
+          avatar_url: userMetadata?.avatar_url || null,
           total_views: 0,
           total_likes: 0,
           total_films: 0,
@@ -59,33 +53,35 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       if (error) {
         console.error('Error creating profile:', error);
-        setLoading(false);
+        return null;
       } else {
-        setProfile(data);
-        setLoading(false);
+        return data;
       }
     } catch (error) {
       console.error('Error in createProfile:', error);
-      setLoading(false);
+      return null;
     }
   }, []);
 
-  const fetchProfile = useCallback(async (userId: string) => {
+  const fetchProfile = useCallback(async (user: User) => {
     try {
       const { data, error } = await supabase
         .from('profiles')
         .select('*')
-        .eq('id', userId)
+        .eq('id', user.id)
         .single();
 
       if (error) {
-        console.error('Error fetching profile:', error);
         // If profile doesn't exist, create it
         if (error.code === 'PGRST116') {
-          await createProfile(userId);
+          const newProfile = await createProfile(user.id, user.email!, user.user_metadata);
+          if (newProfile) {
+            setProfile(newProfile);
+          }
         } else {
-          setLoading(false);
+          console.error('Error fetching profile:', error);
         }
+        setLoading(false);
       } else {
         setProfile(data);
         setLoading(false);
@@ -129,7 +125,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
         setUser(session?.user ?? null);
         if (session?.user) {
-          await fetchProfile(session.user.id);
+          await fetchProfile(session.user);
         } else {
           setLoading(false);
         }
@@ -150,7 +146,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       
       setUser(session?.user ?? null);
       if (session?.user) {
-        await fetchProfile(session.user.id);
+        await fetchProfile(session.user);
       } else {
         setProfile(null);
         setLoading(false);
@@ -178,16 +174,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       if (error) return { error };
 
-      // Create profile after successful signup
-      if (data.user) {
-        await createProfile(data.user.id);
-      }
-
+      // No crear perfil aquí - se creará automáticamente en onAuthStateChange
+      // Esto evita el lag y los problemas de concurrencia
       return { error: null };
     } catch (error) {
       return { error };
     }
-  }, [createProfile]);
+  }, []);
 
   const signIn = useCallback(async (email: string, password: string) => {
     try {

@@ -39,20 +39,37 @@ const RegisterDialog = ({ open, onOpenChange, onSwitchToLogin }: RegisterDialogP
     }
 
     setLoading(true);
-    const { error } = await signUp(email, password, fullName);
     
-    if (error) {
-      toast.error("Error al registrarse: " + (error.message || "Error desconocido"));
-    } else {
-      toast.success("¡Cuenta creada! Revisa tu correo para confirmar tu cuenta.");
-      onOpenChange(false);
-      setEmail("");
-      setPassword("");
-      setConfirmPassword("");
-      setFullName("");
+    // Timeout de seguridad para evitar cuelgues
+    const timeoutId = setTimeout(() => {
+      setLoading(false);
+      toast.error("El registro está tardando demasiado. Inténtalo de nuevo.");
+    }, 15000); // 15 segundos timeout
+    
+    try {
+      const { error } = await signUp(email, password, fullName);
+      
+      clearTimeout(timeoutId); // Limpiar timeout si la operación fue exitosa
+      
+      if (error) {
+        console.error('Registration error:', error);
+        toast.error("Error al registrarse: " + (error.message || "Error desconocido"));
+      } else {
+        toast.success("¡Cuenta creada! Revisa tu correo para confirmar tu cuenta.");
+        onOpenChange(false);
+        // Limpiar formulario
+        setEmail("");
+        setPassword("");
+        setConfirmPassword("");
+        setFullName("");
+      }
+    } catch (error) {
+      clearTimeout(timeoutId);
+      console.error('Unexpected registration error:', error);
+      toast.error("Error inesperado al registrarse. Inténtalo de nuevo.");
+    } finally {
+      setLoading(false);
     }
-    
-    setLoading(false);
   };
 
   return (

@@ -7,8 +7,8 @@ const Footer = React.memo(() => {
 
   return (
     <footer className="bg-background border-t border-border">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="container mx-auto px-4 py-8 sm:py-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           {/* Brand Section */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center gap-2">
@@ -17,7 +17,7 @@ const Footer = React.memo(() => {
                 LumenArts
               </span>
             </Link>
-            <p className="text-sm text-muted-foreground leading-relaxed">
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
               La plataforma definitiva para descubrir, compartir y disfrutar de cortometrajes de todo el mundo. 
               Conectamos creadores con audiencias apasionadas por el cine independiente.
             </p>
@@ -63,7 +63,7 @@ const Footer = React.memo(() => {
 
           {/* Quick Links */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-foreground">Enlaces Rápidos</h3>
+            <h3 className="text-base sm:text-lg font-semibold text-foreground">Enlaces Rápidos</h3>
             <ul className="space-y-2">
               <li>
                 <Link to="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">
@@ -95,7 +95,7 @@ const Footer = React.memo(() => {
 
           {/* Support */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-foreground">Soporte</h3>
+            <h3 className="text-base sm:text-lg font-semibold text-foreground">Soporte</h3>
             <ul className="space-y-2">
               <li>
                 <a href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">
@@ -127,7 +127,7 @@ const Footer = React.memo(() => {
 
           {/* Contact Info */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-foreground">Contacto</h3>
+            <h3 className="text-base sm:text-lg font-semibold text-foreground">Contacto</h3>
             <div className="space-y-3">
               <div className="flex items-center space-x-3">
                 <Mail className="h-4 w-4 text-primary" />
@@ -149,14 +149,14 @@ const Footer = React.memo(() => {
         </div>
 
         {/* Bottom Section */}
-        <div className="mt-12 pt-8 border-t border-border">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <div className="flex items-center space-x-2 text-sm text-muted-foreground">
+        <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-border">
+          <div className="flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0 text-center sm:text-left">
+            <div className="flex items-center space-x-2 text-xs sm:text-sm text-muted-foreground">
               <span>© {currentYear} LumenArts. Todos los derechos reservados.</span>
             </div>
-            <div className="flex items-center space-x-2 text-sm text-muted-foreground">
+            <div className="flex items-center space-x-2 text-xs sm:text-sm text-muted-foreground">
               <span>Hecho con</span>
-              <Heart className="h-4 w-4 text-red-500" />
+              <Heart className="h-3 w-3 sm:h-4 sm:w-4 text-red-500" />
               <span>para la comunidad cinematográfica</span>
             </div>
           </div>

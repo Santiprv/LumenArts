@@ -44,14 +44,14 @@ const Hero = React.memo(() => {
             </span>
           </div>
           
-          <h1 className="text-6xl md:text-8xl font-bold mb-8 leading-tight">
+          <h1 className="text-4xl md:text-6xl lg:text-8xl font-bold mb-8 leading-tight">
             <span className="text-foreground">{welcomeMessage.title}</span>
             <span className="block text-primary">
               {welcomeMessage.subtitle}
             </span>
           </h1>
           
-          <p className="text-xl text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed">
             {welcomeMessage.description}
           </p>
           

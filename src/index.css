@@ -279,6 +279,23 @@ All colors MUST be HSL.
     color: hsl(var(--accent-foreground));
   }
 
+  /* Utilidades responsive básicas */
+  .responsive-text {
+    @apply text-sm sm:text-base lg:text-lg;
+  }
+
+  .responsive-title {
+    @apply text-xl sm:text-2xl lg:text-3xl;
+  }
+
+  .responsive-padding {
+    @apply p-4 sm:p-6;
+  }
+
+  .responsive-margin {
+    @apply m-4 sm:m-6;
+  }
+
   /* Decorative blobs used in Hero and other sections */
   .bg-blob {
     position: absolute;

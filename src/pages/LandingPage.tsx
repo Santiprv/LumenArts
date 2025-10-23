@@ -17,8 +17,8 @@ const LandingPage = () => {
         {/* ...existing code... */}
         <div className="flex flex-col items-center mb-8">
           <Film className="h-16 w-16 text-primary mb-4 animate-tilt-slow" />
-          <h1 className="text-4xl font-extrabold text-white mb-2 text-center drop-shadow-lg">Bienvenido a LumenArts</h1>
-          <p className="text-lg text-gray-200 text-center mb-4 max-w-md">
+          <h1 className="text-3xl md:text-4xl font-extrabold text-white mb-2 text-center drop-shadow-lg">Bienvenido a LumenArts</h1>
+          <p className="text-base md:text-lg text-gray-200 text-center mb-4 max-w-md">
             La plataforma donde puedes <span className="text-primary font-semibold">subir tus cortometrajes</span>,
             participar en la <span className="text-primary font-semibold">comunidad</span>, competir en <span className="text-primary font-semibold">eventos</span>, ver <span className="text-primary font-semibold">rankings</span> y mucho más.
           </p>
@@ -46,7 +46,7 @@ const LandingPage = () => {
         </Button>
       </div>
       {/* Nueva sección informativa y de diseño, debajo del card principal */}
-  <div className="relative z-10 max-w-2xl w-full mx-auto mt-8 px-6 py-8 rounded-xl bg-gradient-to-br from-primary/30 via-black/60 to-gray-900/80 shadow-xl animate-fade-in shadow-glow">
+  <div className="relative z-10 max-w-2xl w-full mx-auto mt-8 px-6 py-8 rounded-xl bg-gradient-to-br from-primary/30 via-black/60 to-gray-900/80 shadow-glow animate-fade-in">
         <h2 className="text-2xl font-bold text-primary mb-4 text-center">¿Por qué elegir LumenArts?</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
           <div className="flex flex-col items-center">

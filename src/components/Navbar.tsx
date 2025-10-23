@@ -63,15 +63,15 @@ const Navbar = React.memo(() => {
 
   return (
     <>
-  <nav className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
+      <nav className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
         <div className="container mx-auto px-4">
           <div className="flex h-18 items-center justify-between">
             <div className="flex items-center gap-8">
-                <Link to="/" className="flex items-center gap-3">
+              <Link to="/" className="flex items-center gap-3">
                 <div className="h-10 w-10 text-primary">
                   <img src="/assets/camera-logo.svg" alt="LumenArts Logo" className="h-full w-full" style={{filter: 'brightness(0) saturate(100%) invert(27%) sepia(51%) saturate(2878%) hue-rotate(346deg) brightness(104%) contrast(97%)'}} />
                 </div>
-                <span className="text-3xl font-bold text-foreground">
+                <span className="text-2xl md:text-3xl font-bold text-foreground">
                   LumenArts
                 </span>
               </Link>
@@ -95,7 +95,7 @@ const Navbar = React.memo(() => {
             </div>
             
             <div className="flex items-center gap-4">
-              <div className="hidden md:flex items-center relative group">
+              <div className="hidden lg:flex items-center relative group">
                 <Search className="absolute left-4 h-4 w-4 text-primary transition-colors" />
                 <Input 
                   placeholder="Buscar cortometrajes..." 
@@ -110,7 +110,7 @@ const Navbar = React.memo(() => {
                     onClick={() => setUploadDialogOpen(true)}
                   >
                     <Upload className="h-4 w-4" />
-                    Subir Video
+                    <span className="hidden sm:inline">Subir Video</span>
                   </Button>
                   
                   <DropdownMenu>
@@ -165,15 +165,17 @@ const Navbar = React.memo(() => {
                   <Button 
                     variant="outline" 
                     onClick={() => setLoginDialogOpen(true)}
-                    className="border-border"
+                    className="border-border text-sm"
                   >
-                    Iniciar Sesión
+                    <span className="hidden sm:inline">Iniciar Sesión</span>
+                    <span className="sm:hidden">Login</span>
                   </Button>
                   <Button 
-                    className="bg-gradient-primary hover:opacity-90 transition-opacity"
+                    className="bg-gradient-primary hover:opacity-90 transition-opacity text-sm"
                     onClick={() => setRegisterDialogOpen(true)}
                   >
-                    Registrarse
+                    <span className="hidden sm:inline">Registrarse</span>
+                    <span className="sm:hidden">Registro</span>
                   </Button>
                 </div>
               )}

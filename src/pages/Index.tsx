@@ -107,12 +107,12 @@ const Index = React.memo(() => {
         <section className="mb-12">
           <h3 className="text-2xl font-bold text-foreground mb-4">Comunidad</h3>
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-            <div className="bg-card rounded-xl p-6 shadow-card w-full sm:w-1/2">
+            <div className="bg-card rounded-xl p-6 shadow-card">
               <h4 className="text-lg font-semibold mb-2">Únete a la comunidad</h4>
               <p className="text-muted-foreground mb-4">Conecta con otros creadores, comparte ideas y participa en foros y grupos temáticos.</p>
               <a href="/comunidad" className="inline-block px-4 py-2 rounded-lg bg-accent text-accent-foreground font-medium hover:opacity-90 transition">Ir a Comunidad</a>
             </div>
-            <div className="bg-card rounded-xl p-6 shadow-card w-full sm:w-1/2">
+            <div className="bg-card rounded-xl p-6 shadow-card">
               <h4 className="text-lg font-semibold mb-2">Testimonios</h4>
               <blockquote className="italic text-muted-foreground mb-2">“LumenArts me ayudó a lanzar mi primer corto y conocer grandes amigos.”</blockquote>
               <blockquote className="italic text-muted-foreground">“La comunidad es súper activa y siempre hay retos nuevos.”</blockquote>
@@ -122,39 +122,39 @@ const Index = React.memo(() => {
 
 
         {/* Sección: Noticias */}
-        <section className="mb-16">
+        <section className="mb-12 sm:mb-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <div className="text-center mb-12">
+            <div className="text-center mb-8 sm:mb-12">
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true }}
-                className="flex items-center justify-center gap-3 mb-4"
+                className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 mb-4"
               >
-                <Newspaper className="h-8 w-8 text-primary" />
-                <h3 className="text-4xl font-bold text-foreground">
+                <Newspaper className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground">
                   Últimas Noticias
                 </h3>
               </motion.div>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              <p className="text-sm sm:text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto px-4">
                 Mantente al día con las últimas novedades del mundo cinematográfico
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
               {/* Noticia Principal */}
               <motion.div
                 initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.7, delay: 0.2 }}
                 viewport={{ once: true }}
-                className="bg-card rounded-xl p-8 border border-border hover:border-primary/50 transition-all duration-300"
+                className="bg-card rounded-xl p-4 sm:p-6 lg:p-8 border border-border hover:border-primary/50 transition-all duration-300"
               >
                 <div className="flex items-center gap-2 mb-4">
                   <span className="px-3 py-1 bg-primary text-white text-xs font-bold rounded-full">
@@ -166,11 +166,11 @@ const Index = React.memo(() => {
                   </span>
                 </div>
                 
-                <h4 className="text-2xl font-bold text-foreground mb-4">
+                <h4 className="text-lg sm:text-xl lg:text-2xl font-bold text-foreground mb-3 sm:mb-4">
                   Festival de Cortos 2025
                 </h4>
                 
-                <p className="text-muted-foreground mb-6 leading-relaxed">
+                <p className="text-sm sm:text-base text-muted-foreground mb-4 sm:mb-6 leading-relaxed">
                   🎬 <strong className="text-primary">Convocatoria abierta</strong> para el Festival Internacional de Cortometrajes 2025. 
                   Inscríbete antes del <strong className="text-primary">30 de noviembre</strong> y participa por premios exclusivos de hasta 
                   <strong className="text-primary"> $50,000</strong>.
