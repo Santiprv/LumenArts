@@ -1,90 +1,74 @@
-# Welcome to your Lovable project
+Welcome to your project
+Project info
+URL: https://lovable.dev/projects/b3179519-10a6-466c-84b4-26ee2bf845bf
 
-## Project info
+Note: if you’d like, I can replace this link with your real project URL or leave it generic.
 
-**URL**: https://lovable.dev/projects/b3179519-10a6-466c-84b4-26ee2bf845bf
+How can I edit this code?
+You can edit the application in several ways.
 
-## How can I edit this code?
+Editing on the project management platform (placeholder)
 
-There are several ways of editing your application.
+Visit the project page and start editing.
 
-**Use Lovable**
+Changes will be committed automatically to the corresponding repository.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/b3179519-10a6-466c-84b4-26ee2bf845bf) and start prompting.
+Use your preferred IDE
 
-Changes made via Lovable will be committed automatically to this repo.
+If you prefer to work locally with your own IDE, you can clone this repository and push changes. Pushed changes will also be reflected on the platform.
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+The only requirement is having Node.js and npm installed — install with nvm
 
 Follow these steps:
 
-```sh
+sh
 # Step 1: Clone the repository using the project's Git URL.
 git clone <YOUR_GIT_URL>
 
 # Step 2: Navigate to the project directory.
 cd <YOUR_PROJECT_NAME>
 
-# Step 3: Install the necessary dependencies.
+# Step 3: Install the dependencies.
 npm i
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Step 4: Start the development server with hot-reload and instant preview.
 npm run dev
-```
+Edit a file directly on GitHub
 
-**Edit a file directly in GitHub**
+Navigate to the desired file.
+Click the "Edit" button (pencil icon) at the top right of the file view.
+Make your changes and commit.
+Using GitHub Codespaces
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
+Go to the repository's main page.
+Click the "Code" button (green button) in the top-right corner.
+Select the "Codespaces" tab.
+Click "New codespace" to open a new Codespace environment.
+Edit files directly in Codespace and commit and push when you’re done.
+What technologies are used in this project?
 This project is built with:
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Vite
+TypeScript
+React
+shadcn-ui
+Tailwind CSS
+How to deploy this project?
+Follow the usual deployment workflow for your platform or hosting service. If you’d like, I can tailor the deployment instructions to your environment.
 
-## How can I deploy this project?
+Can I connect a custom domain to my project?
+Yes, you can.
 
-Simply open [Lovable](https://lovable.dev/projects/b3179519-10a6-466c-84b4-26ee2bf845bf) and click on Share -> Publish.
+To connect a domain, go to Project Settings and click Connect Domain (or the equivalent option in your platform).
 
-## Can I connect a custom domain to my Lovable project?
+Read more here: Custom Domain Guide
 
-Yes, you can!
+Dark theme (cinematic) enabled by default
+This project ships with a cinematic dark theme enabled by default. The index.html adds the dark class to the <html> element so the app opens in dark mode. If you’d like to toggle the theme in the browser, you can run:
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
-
-## Dark theme (cinematic) enabled by default
-
-This project ships with a cinematic dark theme enabled by default. The `index.html` adds the `dark` class to the `<html>` element so the app opens in dark mode. If you'd like to toggle the theme in the browser you can run:
-
-```js
+js
 // set light mode
 localStorage.setItem('theme','light'); document.documentElement.classList.remove('dark');
 
 // set dark mode
 localStorage.setItem('theme','dark'); document.documentElement.classList.add('dark');
-
-// remove preference to respect system setting
-localStorage.removeItem('theme');
-```
-
-Reload the page after changing localStorage.
